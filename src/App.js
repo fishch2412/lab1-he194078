@@ -1,25 +1,49 @@
-import logo from './logo.svg';
-import './App.css';
+
+import React, { useState } from "react";
+import studentData from "./datas/student";
+import friendsData from "./datas/friends";
+import StudentProfile from "./components/StudentProfile";
+import FriendList from "./components/FriendList";
+import "./App.css";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    const [student, setStudent] = useState(studentData);
+    const [friends, setFriends] = useState(friendsData);
+
+    const handleOnline = () => {
+        setStudent((prev) => ({
+            ...prev,
+            isOnline: !prev.isOnline
+        }));
+    };
+
+    const handleFollow = (id) => {
+        setFriends(
+            friends.map((friend) =>
+                friend.id === id
+                    ? { ...friend, isFollowing: !friend.isFollowing }
+                    : friend
+            )
+        );
+    };
+
+    return (
+        <div className="container">
+            <StudentProfile
+                student={student}
+                onOnline={handleOnline}
+            />
+
+            <h1>Friends List</h1>
+
+            <p>Total Friends: {friends.length}</p>
+
+            <FriendList
+                friends={friends}
+                onFollow={handleFollow}
+            />
+        </div>
+    );
 }
 
 export default App;
